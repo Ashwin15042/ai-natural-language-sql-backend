@@ -11,11 +11,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Routes
+
 app.use("/api", uploadRoutes);
 app.use("/api", queryRoutes);
 
-// Home Route
+
 app.get("/", (req, res) => {
   res.send("🚀 AI SQL Query Generator Backend Running");
 });

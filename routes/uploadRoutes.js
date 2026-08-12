@@ -1,6 +1,6 @@
 const express = require("express");
 const multer = require("multer");
-const { uploadCSV } = require("../controllers/uploadController");
+const { uploadCSV } = require("../controllers/uploadcontroller");
 
 const router = express.Router();
 

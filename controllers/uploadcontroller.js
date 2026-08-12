@@ -29,27 +29,20 @@ const uploadCSV = async (req, res) => {
           });
         }
 
-        // ----------------------------------
-        // Table Name = CSV File Name
-        // Example:
-        // employees.csv -> employees
-        // departments.csv -> departments
-        // ----------------------------------
+
 
         const tableName = path
           .parse(req.file.originalname)
           .name.replace(/[^a-zA-Z0-9_]/g, "_");
 
-        // Get columns from CSV
+        
         const columns = Object.keys(results[0]);
 
-        // Create table columns
+        
         const createColumns = columns
           .map((column) => `"${column}" TEXT`)
           .join(",");
 
-        // Don't delete old tables
-        // Only create if it doesn't exist
 
         db.run(
           `CREATE TABLE IF NOT EXISTS "${tableName}" (${createColumns})`,
@@ -63,7 +56,7 @@ const uploadCSV = async (req, res) => {
               });
             }
 
-            // Clear previous data inside same table
+            
             db.run(`DELETE FROM "${tableName}"`, (deleteErr) => {
               if (deleteErr) {
                 fs.unlinkSync(req.file.path);

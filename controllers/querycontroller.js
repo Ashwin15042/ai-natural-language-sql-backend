@@ -12,12 +12,12 @@ const askQuestion = async (req, res) => {
       });
     }
 
-    // Generate SQL using Gemini
+    
     const sqlQuery = await generateSQL(question, tableName);
 
     console.log("Generated SQL:", sqlQuery);
 
-    // Execute SQL
+    
     db.all(sqlQuery, [], (err, rows) => {
       if (err) {
         console.error(err);
